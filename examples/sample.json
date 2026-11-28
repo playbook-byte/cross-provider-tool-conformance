@@ -1,0 +1,10 @@
+{
+  "calls": [
+    {
+      "name": "lookup_record",
+      "arguments": {
+        "record_id": 7
+      }
+    }
+  ]
+}

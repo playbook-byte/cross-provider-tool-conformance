@@ -1,0 +1,71 @@
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from cross_provider_tool_conformance.core import evaluate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class RegressionTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = json.loads((ROOT / "examples" / "sample.json").read_text())
+
+    def run_cli(self, source, output=None):
+        command = [sys.executable, "-m", "cross_provider_tool_conformance", "--input", str(source)]
+        if output:
+            command.extend(["--output", str(output)])
+        environment = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+        return subprocess.run(command, capture_output=True, text=True, env=environment)
+
+    def test_original_fixture_passes(self):
+        self.assertTrue(evaluate(self.fixture)["passed"])
+
+    def test_cli_and_core_agree(self):
+        run = self.run_cli(ROOT / "examples" / "sample.json")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout), evaluate(self.fixture))
+
+    def test_invalid_input_preserves_existing_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "invalid.json"
+            output = Path(folder) / "report.json"
+            source.write_text("{invalid-json")
+            output.write_text("previous")
+            run = self.run_cli(source, output)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(output.read_text(), "previous")
+
+    def test_duplicate_json_keys_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "duplicate.json"
+            source.write_text('{"x": 1, "x": 2}')
+            self.assertEqual(self.run_cli(source).returncode, 2)
+
+    def test_input_cannot_be_overwritten(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "sample.json"
+            original = json.dumps(self.fixture)
+            source.write_text(original)
+            self.assertEqual(self.run_cli(source, source).returncode, 2)
+            self.assertEqual(source.read_text(), original)
+
+    def test_nested_arguments_round_trip(self):
+        payload = {"calls": [{"name": "lookup", "arguments": {"filters": [None, True, 2, {"x": "y"}]}}]}
+        self.assertTrue(evaluate(payload)["passed"])
+
+    def test_arguments_must_be_object(self):
+        with self.assertRaises(ValueError):
+            evaluate({"calls": [{"name": "lookup", "arguments": "{}"}]})
+
+    def test_empty_call_list_rejected(self):
+        with self.assertRaises(ValueError):
+            evaluate({"calls": []})
+
+
+if __name__ == "__main__":
+    unittest.main()
