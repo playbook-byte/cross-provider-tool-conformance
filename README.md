@@ -1,36 +1,136 @@
 # Cross-Provider Tool-Call Conformance Corpus
 
-A local fixture entry point for separate provider API schema/streaming transport differences from model tool-choice quality.
+Compare three recorded tool-call dialects through a small neutral contract.
 
-## Current scope
+![Implemented Day 1 workflow and observed CLI result](docs/images/day1-workflow.png)
+
+## What works today
 
 One neutral call fixture, three recorded dialect codecs, deterministic parity checks and JSON CLI.
 
-Day 1 round-trips local provider-shaped records. Live provider acceptance, stream handling, full request/response schemas and provider compatibility are pending. No model calls occur.
+This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
-## Run from source
+## Quick start
 
-Python 3.10 or later is required. The fixture command uses the standard library.
+```bash
+git clone https://github.com/playbook-byte/cross-provider-tool-conformance.git
+cd cross-provider-tool-conformance
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+cross-provider-tool-conformance --input examples/sample.json
+```
+
+Windows users can activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. The installed CLI arguments are the same.
+
+For source development, use the supported source entry point.
 
 ```bash
 PYTHONPATH=src python3 -m cross_provider_tool_conformance --input examples/sample.json
-PYTHONPATH=src python3 -m cross_provider_tool_conformance --input examples/sample.json --output reports/sample.json
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-An installed package also exposes `cross-provider-tool-conformance --input examples/sample.json`. Package installation uses the declared setuptools build backend.
+## End-to-end example
 
-The CLI returns 0 for a passed supported evaluation, 1 for a completed evaluation with a failed check, and 2 for invalid input or output failure. JSON reports are deterministic for the same input. An output file is replaced atomically after evaluation. Existing output is retained on input-validation failure. Input and output paths must differ.
+The original sample input is [examples/sample.json](examples/sample.json).
 
-## Input and interpretation
+```json
+{
+  "calls": [
+    {
+      "name": "lookup_record",
+      "arguments": {
+        "record_id": 7
+      }
+    }
+  ]
+}
+```
 
-A neutral list of call name/arguments objects. Recorded fixture codecs cover one OpenAI Responses, Anthropic Messages and Gemini function-call shape.
+The observed result is also saved in [examples/expected.json](examples/expected.json).
 
-The included fixture is original synthetic data. Keep real credentials, private traces and employer source outside public examples. The current local profile and supported behavior are defined by the source and regression tests. The version is a development checkpoint.
+```json
+{
+  "live_provider_calls": 0,
+  "passed": true,
+  "profile": "recorded-tool-call-v1",
+  "results": [
+    {
+      "dialects": {
+        "anthropic_messages_fixture": true,
+        "gemini_function_call_fixture": true,
+        "openai_responses_fixture": true
+      },
+      "name": "lookup_record"
+    }
+  ]
+}
+```
 
-## Provenance and related work
+Write the same report to a local output file.
 
-Source and examples in this entry point were newly authored for this project. Existing projects inform the comparison and proposed integration scope. Their license obligations apply to any later reused source or fixtures.
+```bash
+cross-provider-tool-conformance --input examples/sample.json --output reports/sample.json
+```
+
+Output replacement is atomic after successful evaluation and serialization. Invalid input preserves an existing report. Input and output paths must differ. The JSON reader rejects duplicate object keys and nonfinite numbers, including numeric exponent overflow.
+
+## Failure example
+
+[examples/negative.json](examples/negative.json) contains an original deliberate failure case. The neutral profile rejects string arguments before encoding. The expected process exit code is **2**.
+
+```bash
+cross-provider-tool-conformance --input examples/negative.json
+```
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | The supported evaluation completed and passed. |
+| 1 | The evaluation completed with a failed check. |
+| 2 | Input/profile validation or file output failed. |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Original JSON fixture] --> B[Strict profile validation]
+    B --> C[Deterministic evaluator]
+    C --> D[Expected outcome checks]
+    D --> E[JSON report and exit code]
+```
+
+`core.py` implements the local evaluation, and `cli.py` handles decoding, files and process status. The tests exercise the normal CLI as well as domain-specific failures. The README image was rendered from the sample command output for this checkpoint.
+
+## Verification
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+python -m pip wheel --no-deps --wheel-dir dist .
+```
+
+The CI matrix runs Python 3.10 and 3.12, the regression suite, source example and installed console command. Local verification records the actual interpreter used. Larger fixture corpora and compatibility results will be reported with their versions and denominators when implemented.
+
+## Supported scope and next milestones
+
+The codecs operate on local recorded provider-shaped objects. Live API acceptance, full provider schemas, streaming and model tool-selection quality require separate adapters and measurements.
+
+| Milestone | Declared scope |
+| --- | --- |
+| Day 1 | One neutral call fixture, three recorded dialect codecs, deterministic parity checks and JSON CLI. |
+| Day 2 | Versioned neutral schema and original valid/invalid corpus builder with a target of one hundred independently labeled cases. |
+| Day 3 | Pinned OpenAI/Anthropic/Gemini adapter profiles for recorded success/error/stream sequences. Document unsupported fields and provider divergences. |
+| Day 4 | Malformed arguments, partial streams, cancellation, duplicate call IDs and normalization-error regressions. Run live probes only with explicit existing access and budgets. |
+| Day 5 | Publishable corpus manifest, reproducible mock report, provider/version matrix and optional authorized live-probe receipt with unknowns preserved. |
+
+The later rows describe planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+
+## Contributing and security
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and [SECURITY.md](SECURITY.md). A useful contribution includes a reproducible input, expected result and regression check. Use original synthetic data or record the source and license of any reused fixture.
+
+## Related work and provenance
+
+The entry source, examples and diagram were newly authored for this project. These projects inform the proposed integration and comparison scope.
 
 - [Gorilla / BFCL](https://github.com/ShishirPatil/gorilla)
 - [MCP Inspector](https://github.com/modelcontextprotocol/inspector)
@@ -38,4 +138,4 @@ Source and examples in this entry point were newly authored for this project. Ex
 
 ## License
 
-Apache-2.0. See LICENSE.
+Apache-2.0. See [LICENSE](LICENSE).

@@ -1,0 +1,8 @@
+{
+  "calls": [
+    {
+      "name": "lookup",
+      "arguments": "object-required"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "live_provider_calls": 0,
+  "passed": true,
+  "profile": "recorded-tool-call-v1",
+  "results": [
+    {
+      "dialects": {
+        "anthropic_messages_fixture": true,
+        "gemini_function_call_fixture": true,
+        "openai_responses_fixture": true
+      },
+      "name": "lookup_record"
+    }
+  ]
+}
