@@ -1,0 +1,1760 @@
+{
+  "schema_version": 2,
+  "corpus": [
+    {
+      "id": "valid-0-0",
+      "expected_valid": true,
+      "category": "valid-shape-0",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_0",
+            "name": "tool_0_0",
+            "arguments": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-1",
+      "expected_valid": true,
+      "category": "valid-shape-1",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_1",
+            "name": "tool_0_1",
+            "arguments": {
+              "text": "synthetic"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-2",
+      "expected_valid": true,
+      "category": "valid-shape-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_2",
+            "name": "tool_0_2",
+            "arguments": {
+              "count": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-3",
+      "expected_valid": true,
+      "category": "valid-shape-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_3",
+            "name": "tool_0_3",
+            "arguments": {
+              "active": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-4",
+      "expected_valid": true,
+      "category": "valid-shape-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_4",
+            "name": "tool_0_4",
+            "arguments": {
+              "missing": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-5",
+      "expected_valid": true,
+      "category": "valid-shape-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_5",
+            "name": "tool_0_5",
+            "arguments": {
+              "items": [
+                1,
+                "x",
+                false,
+                null
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-6",
+      "expected_valid": true,
+      "category": "valid-shape-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_6",
+            "name": "tool_0_6",
+            "arguments": {
+              "nested": {
+                "flag": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-7",
+      "expected_valid": true,
+      "category": "valid-shape-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_7",
+            "name": "tool_0_7",
+            "arguments": {
+              "unicode": "\u0928\u092e\u0938\u094d\u0924\u0947"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-8",
+      "expected_valid": true,
+      "category": "valid-shape-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_8",
+            "name": "tool_0_8",
+            "arguments": {
+              "number": 1.25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-0-9",
+      "expected_valid": true,
+      "category": "valid-shape-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_0_9",
+            "name": "tool_0_9",
+            "arguments": {
+              "empty": [
+                [],
+                {}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-0",
+      "expected_valid": false,
+      "category": "invalid-rule-0",
+      "payload": {
+        "schema_version": 3,
+        "calls": [
+          {
+            "id": "bad_0_0",
+            "name": "lookup",
+            "arguments": {
+              "batch": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-1",
+      "expected_valid": false,
+      "category": "invalid-rule-1",
+      "payload": {
+        "schema_version": true,
+        "calls": [
+          {
+            "id": "bad_0_1",
+            "name": "lookup",
+            "arguments": {
+              "batch": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-2",
+      "expected_valid": false,
+      "category": "invalid-rule-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_0_2",
+            "name": "bad-name",
+            "arguments": {
+              "batch": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-3",
+      "expected_valid": false,
+      "category": "invalid-rule-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_0_3",
+            "name": "lookup",
+            "arguments": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-4",
+      "expected_valid": false,
+      "category": "invalid-rule-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "name": "lookup",
+            "arguments": {
+              "batch": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-5",
+      "expected_valid": false,
+      "category": "invalid-rule-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_0_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 0
+            }
+          },
+          {
+            "id": "bad_0_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-6",
+      "expected_valid": false,
+      "category": "invalid-rule-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_0_6",
+            "name": "lookup",
+            "arguments": {
+              "batch": 0
+            },
+            "extra": "not-supported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-7",
+      "expected_valid": false,
+      "category": "invalid-rule-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_0_7",
+            "name": "lookup",
+            "arguments": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-8",
+      "expected_valid": false,
+      "category": "invalid-rule-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "",
+            "name": "lookup",
+            "arguments": {
+              "batch": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-0-9",
+      "expected_valid": false,
+      "category": "invalid-rule-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_0_9",
+            "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "arguments": {
+              "batch": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-0",
+      "expected_valid": true,
+      "category": "valid-shape-0",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_0",
+            "name": "tool_1_0",
+            "arguments": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-1",
+      "expected_valid": true,
+      "category": "valid-shape-1",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_1",
+            "name": "tool_1_1",
+            "arguments": {
+              "text": "synthetic"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-2",
+      "expected_valid": true,
+      "category": "valid-shape-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_2",
+            "name": "tool_1_2",
+            "arguments": {
+              "count": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-3",
+      "expected_valid": true,
+      "category": "valid-shape-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_3",
+            "name": "tool_1_3",
+            "arguments": {
+              "active": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-4",
+      "expected_valid": true,
+      "category": "valid-shape-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_4",
+            "name": "tool_1_4",
+            "arguments": {
+              "missing": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-5",
+      "expected_valid": true,
+      "category": "valid-shape-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_5",
+            "name": "tool_1_5",
+            "arguments": {
+              "items": [
+                1,
+                "x",
+                false,
+                null
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-6",
+      "expected_valid": true,
+      "category": "valid-shape-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_6",
+            "name": "tool_1_6",
+            "arguments": {
+              "nested": {
+                "flag": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-7",
+      "expected_valid": true,
+      "category": "valid-shape-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_7",
+            "name": "tool_1_7",
+            "arguments": {
+              "unicode": "\u0928\u092e\u0938\u094d\u0924\u0947"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-8",
+      "expected_valid": true,
+      "category": "valid-shape-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_8",
+            "name": "tool_1_8",
+            "arguments": {
+              "number": 1.25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-1-9",
+      "expected_valid": true,
+      "category": "valid-shape-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_1_9",
+            "name": "tool_1_9",
+            "arguments": {
+              "empty": [
+                [],
+                {}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-0",
+      "expected_valid": false,
+      "category": "invalid-rule-0",
+      "payload": {
+        "schema_version": 3,
+        "calls": [
+          {
+            "id": "bad_1_0",
+            "name": "lookup",
+            "arguments": {
+              "batch": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-1",
+      "expected_valid": false,
+      "category": "invalid-rule-1",
+      "payload": {
+        "schema_version": true,
+        "calls": [
+          {
+            "id": "bad_1_1",
+            "name": "lookup",
+            "arguments": {
+              "batch": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-2",
+      "expected_valid": false,
+      "category": "invalid-rule-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_1_2",
+            "name": "bad-name",
+            "arguments": {
+              "batch": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-3",
+      "expected_valid": false,
+      "category": "invalid-rule-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_1_3",
+            "name": "lookup",
+            "arguments": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-4",
+      "expected_valid": false,
+      "category": "invalid-rule-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "name": "lookup",
+            "arguments": {
+              "batch": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-5",
+      "expected_valid": false,
+      "category": "invalid-rule-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_1_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 1
+            }
+          },
+          {
+            "id": "bad_1_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-6",
+      "expected_valid": false,
+      "category": "invalid-rule-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_1_6",
+            "name": "lookup",
+            "arguments": {
+              "batch": 1
+            },
+            "extra": "not-supported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-7",
+      "expected_valid": false,
+      "category": "invalid-rule-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_1_7",
+            "name": "lookup",
+            "arguments": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-8",
+      "expected_valid": false,
+      "category": "invalid-rule-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "",
+            "name": "lookup",
+            "arguments": {
+              "batch": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-1-9",
+      "expected_valid": false,
+      "category": "invalid-rule-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_1_9",
+            "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "arguments": {
+              "batch": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-0",
+      "expected_valid": true,
+      "category": "valid-shape-0",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_0",
+            "name": "tool_2_0",
+            "arguments": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-1",
+      "expected_valid": true,
+      "category": "valid-shape-1",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_1",
+            "name": "tool_2_1",
+            "arguments": {
+              "text": "synthetic"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-2",
+      "expected_valid": true,
+      "category": "valid-shape-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_2",
+            "name": "tool_2_2",
+            "arguments": {
+              "count": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-3",
+      "expected_valid": true,
+      "category": "valid-shape-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_3",
+            "name": "tool_2_3",
+            "arguments": {
+              "active": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-4",
+      "expected_valid": true,
+      "category": "valid-shape-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_4",
+            "name": "tool_2_4",
+            "arguments": {
+              "missing": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-5",
+      "expected_valid": true,
+      "category": "valid-shape-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_5",
+            "name": "tool_2_5",
+            "arguments": {
+              "items": [
+                1,
+                "x",
+                false,
+                null
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-6",
+      "expected_valid": true,
+      "category": "valid-shape-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_6",
+            "name": "tool_2_6",
+            "arguments": {
+              "nested": {
+                "flag": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-7",
+      "expected_valid": true,
+      "category": "valid-shape-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_7",
+            "name": "tool_2_7",
+            "arguments": {
+              "unicode": "\u0928\u092e\u0938\u094d\u0924\u0947"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-8",
+      "expected_valid": true,
+      "category": "valid-shape-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_8",
+            "name": "tool_2_8",
+            "arguments": {
+              "number": 1.25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-2-9",
+      "expected_valid": true,
+      "category": "valid-shape-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_2_9",
+            "name": "tool_2_9",
+            "arguments": {
+              "empty": [
+                [],
+                {}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-0",
+      "expected_valid": false,
+      "category": "invalid-rule-0",
+      "payload": {
+        "schema_version": 3,
+        "calls": [
+          {
+            "id": "bad_2_0",
+            "name": "lookup",
+            "arguments": {
+              "batch": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-1",
+      "expected_valid": false,
+      "category": "invalid-rule-1",
+      "payload": {
+        "schema_version": true,
+        "calls": [
+          {
+            "id": "bad_2_1",
+            "name": "lookup",
+            "arguments": {
+              "batch": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-2",
+      "expected_valid": false,
+      "category": "invalid-rule-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_2_2",
+            "name": "bad-name",
+            "arguments": {
+              "batch": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-3",
+      "expected_valid": false,
+      "category": "invalid-rule-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_2_3",
+            "name": "lookup",
+            "arguments": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-4",
+      "expected_valid": false,
+      "category": "invalid-rule-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "name": "lookup",
+            "arguments": {
+              "batch": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-5",
+      "expected_valid": false,
+      "category": "invalid-rule-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_2_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 2
+            }
+          },
+          {
+            "id": "bad_2_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-6",
+      "expected_valid": false,
+      "category": "invalid-rule-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_2_6",
+            "name": "lookup",
+            "arguments": {
+              "batch": 2
+            },
+            "extra": "not-supported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-7",
+      "expected_valid": false,
+      "category": "invalid-rule-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_2_7",
+            "name": "lookup",
+            "arguments": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-8",
+      "expected_valid": false,
+      "category": "invalid-rule-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "",
+            "name": "lookup",
+            "arguments": {
+              "batch": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-2-9",
+      "expected_valid": false,
+      "category": "invalid-rule-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_2_9",
+            "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "arguments": {
+              "batch": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-0",
+      "expected_valid": true,
+      "category": "valid-shape-0",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_0",
+            "name": "tool_3_0",
+            "arguments": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-1",
+      "expected_valid": true,
+      "category": "valid-shape-1",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_1",
+            "name": "tool_3_1",
+            "arguments": {
+              "text": "synthetic"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-2",
+      "expected_valid": true,
+      "category": "valid-shape-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_2",
+            "name": "tool_3_2",
+            "arguments": {
+              "count": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-3",
+      "expected_valid": true,
+      "category": "valid-shape-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_3",
+            "name": "tool_3_3",
+            "arguments": {
+              "active": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-4",
+      "expected_valid": true,
+      "category": "valid-shape-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_4",
+            "name": "tool_3_4",
+            "arguments": {
+              "missing": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-5",
+      "expected_valid": true,
+      "category": "valid-shape-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_5",
+            "name": "tool_3_5",
+            "arguments": {
+              "items": [
+                1,
+                "x",
+                false,
+                null
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-6",
+      "expected_valid": true,
+      "category": "valid-shape-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_6",
+            "name": "tool_3_6",
+            "arguments": {
+              "nested": {
+                "flag": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-7",
+      "expected_valid": true,
+      "category": "valid-shape-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_7",
+            "name": "tool_3_7",
+            "arguments": {
+              "unicode": "\u0928\u092e\u0938\u094d\u0924\u0947"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-8",
+      "expected_valid": true,
+      "category": "valid-shape-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_8",
+            "name": "tool_3_8",
+            "arguments": {
+              "number": 1.25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-3-9",
+      "expected_valid": true,
+      "category": "valid-shape-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_3_9",
+            "name": "tool_3_9",
+            "arguments": {
+              "empty": [
+                [],
+                {}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-0",
+      "expected_valid": false,
+      "category": "invalid-rule-0",
+      "payload": {
+        "schema_version": 3,
+        "calls": [
+          {
+            "id": "bad_3_0",
+            "name": "lookup",
+            "arguments": {
+              "batch": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-1",
+      "expected_valid": false,
+      "category": "invalid-rule-1",
+      "payload": {
+        "schema_version": true,
+        "calls": [
+          {
+            "id": "bad_3_1",
+            "name": "lookup",
+            "arguments": {
+              "batch": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-2",
+      "expected_valid": false,
+      "category": "invalid-rule-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_3_2",
+            "name": "bad-name",
+            "arguments": {
+              "batch": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-3",
+      "expected_valid": false,
+      "category": "invalid-rule-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_3_3",
+            "name": "lookup",
+            "arguments": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-4",
+      "expected_valid": false,
+      "category": "invalid-rule-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "name": "lookup",
+            "arguments": {
+              "batch": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-5",
+      "expected_valid": false,
+      "category": "invalid-rule-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_3_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 3
+            }
+          },
+          {
+            "id": "bad_3_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-6",
+      "expected_valid": false,
+      "category": "invalid-rule-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_3_6",
+            "name": "lookup",
+            "arguments": {
+              "batch": 3
+            },
+            "extra": "not-supported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-7",
+      "expected_valid": false,
+      "category": "invalid-rule-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_3_7",
+            "name": "lookup",
+            "arguments": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-8",
+      "expected_valid": false,
+      "category": "invalid-rule-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "",
+            "name": "lookup",
+            "arguments": {
+              "batch": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-3-9",
+      "expected_valid": false,
+      "category": "invalid-rule-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_3_9",
+            "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "arguments": {
+              "batch": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-0",
+      "expected_valid": true,
+      "category": "valid-shape-0",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_0",
+            "name": "tool_4_0",
+            "arguments": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-1",
+      "expected_valid": true,
+      "category": "valid-shape-1",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_1",
+            "name": "tool_4_1",
+            "arguments": {
+              "text": "synthetic"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-2",
+      "expected_valid": true,
+      "category": "valid-shape-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_2",
+            "name": "tool_4_2",
+            "arguments": {
+              "count": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-3",
+      "expected_valid": true,
+      "category": "valid-shape-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_3",
+            "name": "tool_4_3",
+            "arguments": {
+              "active": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-4",
+      "expected_valid": true,
+      "category": "valid-shape-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_4",
+            "name": "tool_4_4",
+            "arguments": {
+              "missing": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-5",
+      "expected_valid": true,
+      "category": "valid-shape-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_5",
+            "name": "tool_4_5",
+            "arguments": {
+              "items": [
+                1,
+                "x",
+                false,
+                null
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-6",
+      "expected_valid": true,
+      "category": "valid-shape-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_6",
+            "name": "tool_4_6",
+            "arguments": {
+              "nested": {
+                "flag": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-7",
+      "expected_valid": true,
+      "category": "valid-shape-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_7",
+            "name": "tool_4_7",
+            "arguments": {
+              "unicode": "\u0928\u092e\u0938\u094d\u0924\u0947"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-8",
+      "expected_valid": true,
+      "category": "valid-shape-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_8",
+            "name": "tool_4_8",
+            "arguments": {
+              "number": 1.25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valid-4-9",
+      "expected_valid": true,
+      "category": "valid-shape-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "call_4_9",
+            "name": "tool_4_9",
+            "arguments": {
+              "empty": [
+                [],
+                {}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-0",
+      "expected_valid": false,
+      "category": "invalid-rule-0",
+      "payload": {
+        "schema_version": 3,
+        "calls": [
+          {
+            "id": "bad_4_0",
+            "name": "lookup",
+            "arguments": {
+              "batch": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-1",
+      "expected_valid": false,
+      "category": "invalid-rule-1",
+      "payload": {
+        "schema_version": true,
+        "calls": [
+          {
+            "id": "bad_4_1",
+            "name": "lookup",
+            "arguments": {
+              "batch": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-2",
+      "expected_valid": false,
+      "category": "invalid-rule-2",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_4_2",
+            "name": "bad-name",
+            "arguments": {
+              "batch": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-3",
+      "expected_valid": false,
+      "category": "invalid-rule-3",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_4_3",
+            "name": "lookup",
+            "arguments": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-4",
+      "expected_valid": false,
+      "category": "invalid-rule-4",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "name": "lookup",
+            "arguments": {
+              "batch": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-5",
+      "expected_valid": false,
+      "category": "invalid-rule-5",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_4_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 4
+            }
+          },
+          {
+            "id": "bad_4_5",
+            "name": "lookup",
+            "arguments": {
+              "batch": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-6",
+      "expected_valid": false,
+      "category": "invalid-rule-6",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_4_6",
+            "name": "lookup",
+            "arguments": {
+              "batch": 4
+            },
+            "extra": "not-supported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-7",
+      "expected_valid": false,
+      "category": "invalid-rule-7",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_4_7",
+            "name": "lookup",
+            "arguments": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-8",
+      "expected_valid": false,
+      "category": "invalid-rule-8",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "",
+            "name": "lookup",
+            "arguments": {
+              "batch": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid-4-9",
+      "expected_valid": false,
+      "category": "invalid-rule-9",
+      "payload": {
+        "schema_version": 2,
+        "calls": [
+          {
+            "id": "bad_4_9",
+            "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "arguments": {
+              "batch": 4
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

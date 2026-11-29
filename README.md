@@ -6,7 +6,7 @@ Compare three recorded tool-call dialects through a small neutral contract.
 
 ## What works today
 
-One neutral call fixture, three recorded dialect codecs, deterministic parity checks and JSON CLI.
+Versioned neutral call validation and an original 100-case corpus with independently authored labels; the three tiny recorded Day 1 codecs remain available.
 
 This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
@@ -122,7 +122,7 @@ The codecs operate on local recorded provider-shaped objects. Live API acceptanc
 | Day 4 | Malformed arguments, partial streams, cancellation, duplicate call IDs and normalization-error regressions. Run live probes only with explicit existing access and budgets. |
 | Day 5 | Publishable corpus manifest, reproducible mock report, provider/version matrix and optional authorized live-probe receipt with unknowns preserved. |
 
-The later rows describe planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Day 1 and Day 2 local profiles are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -139,3 +139,40 @@ The entry source, examples and diagram were newly authored for this project. The
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Day 2 neutral schema and original corpus
+
+```bash
+cross-provider-tool-conformance --input examples/day2.json
+python -m pip install -r requirements-dev.txt
+python -m ruff format --check .
+python -m ruff check .
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+The [neutral schema](schemas/neutral-call-v2.schema.json) documents the version 2
+call envelope. Use `schema_version: 2` and nonempty `calls`; each call requires
+a unique `id`, ASCII local-profile `name` and JSON-object `arguments`. Unknown
+fields and unsupported versions fail validation. The Python validator additionally
+enforces unique IDs, finite JSON, depth at most 16 and 10,000 argument nodes.
+This is a bounded local contract, not a full JSON Schema implementation or
+a statement that every provider accepts every represented argument shape.
+
+`corpus.build_corpus()` authors fifty valid and fifty invalid fixtures. The ten
+valid shapes cover empty objects, text, numbers, booleans, nulls, mixed arrays,
+nesting, Unicode and empty containers. Invalid cases target versions, types,
+names, duplicate IDs, unknown fields and missing fields. All one hundred payloads
+and IDs are distinct. Labels are supplied by the corpus author, never inferred
+from the validator under test.
+
+A corpus envelope contains `schema_version: 2` and `corpus`. Each record has
+`id`, `category`, Boolean `expected_valid` and `payload`. The runner reports
+expected/observed validity per case, positive/negative denominators, false accepts
+and false rejects. Deliberately changing one label makes the evaluation fail.
+The observed fixture has **100 cases, 50 valid, 50 invalid, zero false accepts
+and zero false rejects**; [expected output](examples/day2.expected.json) records
+that run. A correctly rejected invalid fixture counts as a successful corpus
+check, not as a CLI input error. Malformed corpus metadata is an input error.
+
+No API requests are made. Three-provider error/stream adapters and live-provider
+acceptance remain future milestones. All CLI JSON is capped at 2 MiB.

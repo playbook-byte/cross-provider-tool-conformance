@@ -1,11 +1,11 @@
-from copy import deepcopy
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+
 from cross_provider_tool_conformance.core import evaluate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +71,9 @@ class RegressionTests(unittest.TestCase):
             self.assertEqual(source.read_text(), original)
 
     def test_nested_arguments_round_trip(self):
-        payload = {"calls": [{"name": "lookup", "arguments": {"filters": [None, True, 2, {"x": "y"}]}}]}
+        payload = {
+            "calls": [{"name": "lookup", "arguments": {"filters": [None, True, 2, {"x": "y"}]}}]
+        }
         self.assertTrue(evaluate(payload)["passed"])
 
     def test_arguments_must_be_object(self):
