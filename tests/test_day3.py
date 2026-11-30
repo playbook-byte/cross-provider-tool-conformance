@@ -67,7 +67,7 @@ class AdapterTests(unittest.TestCase):
     def test_stream_identity_and_final_parity(self):
         for field, value in [("item_id", "wrong"), ("arguments", "{}")]:
             row = fixture("openai-stream")
-            row["recording"][-2][field] = value
+            row["recording"][3][field] = value
             with self.assertRaises(ValueError):
                 evaluate(row)
 
@@ -92,3 +92,31 @@ class AdapterTests(unittest.TestCase):
         row = fixture("anthropic-error")
         row["recording"]["error"]["message"] = "private-error-string"
         self.assertNotIn("private-error-string", json.dumps(evaluate(row)))
+
+    def test_stream_completion_snapshot_and_sequence_checked(self):
+        for change in ("snapshot", "sequence", "boolean_index"):
+            row = fixture("openai-stream")
+            if change == "snapshot":
+                row["recording"][-1]["response"]["output"][0]["name"] = "different"
+            elif change == "sequence":
+                row["recording"][2]["sequence_number"] = 0
+            else:
+                row["recording"][1]["output_index"] = False
+            with self.assertRaises(ValueError):
+                evaluate(row)
+
+    def test_other_provider_indices_are_not_booleans(self):
+        row = fixture("anthropic-stream")
+        row["recording"][1]["index"] = False
+        with self.assertRaises(ValueError):
+            evaluate(row)
+        row = fixture("gemini-success")
+        row["recording"]["candidates"][0]["index"] = False
+        with self.assertRaises(ValueError):
+            evaluate(row)
+
+    def test_missing_anthropic_event_type_is_validation_error(self):
+        row = fixture("anthropic-stream")
+        del row["recording"][0]["type"]
+        with self.assertRaises(ValueError):
+            evaluate(row)

@@ -129,7 +129,7 @@ def decode(profile, mode, recording):
                 f"/chunks/{ci}/candidate",
                 unsupported,
             )
-            if candidate.get("index", 0) != 0:
+            if type(candidate.get("index", 0)) is not int or candidate.get("index", 0) != 0:
                 raise ValueError("only candidate zero supported")
             content = candidate.get("content")
             fields(content, {"role", "parts"}, f"/chunks/{ci}/content", unsupported)
@@ -173,24 +173,54 @@ def bounded_events(recording):
 
 
 def openai_stream(recording, unsupported):
-    """Assemble one call from ordered added/delta/done/completed events."""
-    item = None
+    """Assemble one call and verify item/response snapshots against all deltas."""
+    item = completed = None
     text = ""
     done = terminal = False
+    previous = -1
     for i, event in enumerate(bounded_events(recording)):
         if terminal:
             raise ValueError("data after terminal event")
         kind = event.get("type") if isinstance(event, dict) else None
-        allowed = {"type", "item", "item_id", "delta", "arguments"}
-        fields(event, allowed, f"/events/{i}", unsupported)
+        fields(
+            event,
+            {
+                "type",
+                "item",
+                "item_id",
+                "delta",
+                "arguments",
+                "output_index",
+                "sequence_number",
+                "response",
+            },
+            f"/events/{i}",
+            unsupported,
+        )
+        sequence = event.get("sequence_number")
+        if type(sequence) is not int or sequence <= previous:
+            raise ValueError("strictly increasing stream sequence required")
+        previous = sequence
+        if kind != "response.completed" and (
+            type(event.get("output_index")) is not int or event["output_index"] != 0
+        ):
+            raise ValueError("only output index zero supported")
         if kind == "response.output_item.added" and item is None:
             item = event.get("item")
             if (
                 not isinstance(item, dict)
                 or not isinstance(item.get("id"), str)
                 or item.get("arguments") != ""
+                or item.get("type") != "function_call"
+                or item.get("status") != "in_progress"
             ):
                 raise ValueError("empty initial function call required")
+            fields(
+                item,
+                {"type", "id", "call_id", "name", "arguments", "status"},
+                f"/events/{i}/item",
+                unsupported,
+            )
         elif kind in {
             "response.function_call_arguments.delta",
             "response.function_call_arguments.done",
@@ -207,13 +237,23 @@ def openai_stream(recording, unsupported):
                 if event.get("arguments") != text:
                     raise ValueError("completed arguments disagree with deltas")
                 done = True
-        elif kind == "response.completed" and done:
+        elif kind == "response.output_item.done" and done and completed is None:
+            completed = event.get("item")
+            if completed != {**item, "arguments": text, "status": "completed"}:
+                raise ValueError("completed item disagrees with streamed call")
+        elif kind == "response.completed" and completed is not None:
+            response = event.get("response")
+            fields(
+                response, {"status", "output", "id", "object"}, f"/events/{i}/response", unsupported
+            )
+            if response.get("status") != "completed" or response.get("output") != [completed]:
+                raise ValueError("completed response disagrees with streamed item")
             terminal = True
         else:
             raise ValueError("unsupported or unordered OpenAI stream event")
-    if not terminal or item is None:
+    if not terminal:
         raise ValueError("incomplete OpenAI stream")
-    return [{**item, "arguments": text}]
+    return [completed]
 
 
 def anthropic_stream(recording, unsupported):
@@ -229,6 +269,10 @@ def anthropic_stream(recording, unsupported):
             unsupported,
         )
         kind = event.get("type")
+        if not isinstance(kind, str):
+            raise ValueError("stream event type required")
+        if kind.startswith("content_block_") and type(event.get("index")) is not int:
+            raise ValueError("integer block index required")
         if phase == "start" and kind == "message_start":
             phase = "block"
         elif phase == "block" and kind == "content_block_start" and event.get("index") == 0:
@@ -286,7 +330,7 @@ def evaluate_recording(payload):
         "calls": calls,
         "unsupported_fields": sorted(unsupported),
         "live_provider_calls": 0,
-        "source_provenance": "original-synthetic-recording",
+        "source_provenance": "caller-supplied-recording",
         "divergences": ["missing Gemini call IDs are positional local IDs"]
         if payload["adapter_profile"].startswith("gemini")
         else [],

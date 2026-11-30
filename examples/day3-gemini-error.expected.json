@@ -9,6 +9,6 @@
   "outcome": "provider_error",
   "passed": true,
   "profile": "recorded-provider-conformance-v1",
-  "source_provenance": "original-synthetic-recording",
+  "source_provenance": "caller-supplied-recording",
   "unsupported_fields": []
 }
