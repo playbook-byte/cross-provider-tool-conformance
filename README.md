@@ -112,7 +112,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-The codecs operate on local recorded provider-shaped objects. Live API acceptance, full provider schemas, streaming and model tool-selection quality require separate adapters and measurements.
+The codecs operate on local recorded provider-shaped objects. Day 3 adds pinned recorded success/error/stream subsets. Live API acceptance, complete provider schemas, transport-level streaming and model tool-selection quality require separate measurements.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -122,7 +122,7 @@ The codecs operate on local recorded provider-shaped objects. Live API acceptanc
 | Day 4 | Malformed arguments, partial streams, cancellation, duplicate call IDs and normalization-error regressions. Run live probes only with explicit existing access and budgets. |
 | Day 5 | Publishable corpus manifest, reproducible mock report, provider/version matrix and optional authorized live-probe receipt with unknowns preserved. |
 
-Day 1 and Day 2 local profiles are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
