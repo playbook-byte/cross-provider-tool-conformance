@@ -1,0 +1,12 @@
+{
+  "adapter_profile": "openai-responses-2026-11-30-v1",
+  "calls": [],
+  "divergences": [],
+  "live_provider_calls": 0,
+  "mode": "error",
+  "outcome": "provider_error",
+  "passed": true,
+  "profile": "recorded-provider-conformance-v1",
+  "source_provenance": "original-synthetic-recording",
+  "unsupported_fields": []
+}

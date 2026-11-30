@@ -1,0 +1,22 @@
+{
+  "adapter_profile": "gemini-v1beta-2026-11-30-v1",
+  "calls": [
+    {
+      "arguments": {
+        "city": "synthetic"
+      },
+      "id": "gemini_0",
+      "name": "lookup"
+    }
+  ],
+  "divergences": [
+    "missing Gemini call IDs are positional local IDs"
+  ],
+  "live_provider_calls": 0,
+  "mode": "success",
+  "outcome": "tool_calls",
+  "passed": true,
+  "profile": "recorded-provider-conformance-v1",
+  "source_provenance": "original-synthetic-recording",
+  "unsupported_fields": []
+}

@@ -176,3 +176,7 @@ check, not as a CLI input error. Malformed corpus metadata is an input error.
 
 No API requests are made. Three-provider error/stream adapters and live-provider
 acceptance remain future milestones. All CLI JSON is capped at 2 MiB.
+
+## Day 3 — pinned recorded provider profiles
+
+Nine success/error/stream fixtures now exercise the three supported adapters. Run `cross-provider-tool-conformance --input examples/day3-openai-stream.json`. Read [pins, unsupported fields and provider divergences](docs/adapter-profiles.md) before interpreting a pass. No live acceptance is claimed.

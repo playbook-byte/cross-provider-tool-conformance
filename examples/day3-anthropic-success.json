@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "adapter_profile": "anthropic-messages-2023-06-01-v1",
+  "mode": "success",
+  "recording": {
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "call_1",
+        "name": "lookup",
+        "input": {
+          "city": "synthetic"
+        }
+      }
+    ],
+    "stop_reason": "tool_use"
+  }
+}

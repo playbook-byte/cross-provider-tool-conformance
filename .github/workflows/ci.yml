@@ -26,6 +26,10 @@ jobs:
           python -m unittest discover -s tests -v
           python -m cross_provider_tool_conformance --input examples/sample.json
           python -m cross_provider_tool_conformance --input examples/day2.json
+          for fixture in examples/day3-*.json; do
+            case "$fixture" in *.expected.json) continue ;; esac
+            python -m cross_provider_tool_conformance --input "$fixture"
+          done
       - name: Verify installed command
         run: |
           python -m pip install .

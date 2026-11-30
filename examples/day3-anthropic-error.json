@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "adapter_profile": "anthropic-messages-2023-06-01-v1",
+  "mode": "error",
+  "recording": {
+    "type": "error",
+    "error": {
+      "type": "overloaded_error",
+      "message": "synthetic error"
+    }
+  }
+}

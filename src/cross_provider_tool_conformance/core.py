@@ -59,6 +59,10 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict) -> dict:
     """Explicitly dispatch versioned local calls/corpora without provider requests."""
+    if "adapter_profile" in payload:
+        from .adapters import evaluate_recording
+
+        return evaluate_recording(payload)
     if "schema_version" in payload:
         from .runner import evaluate_calls, evaluate_corpus
 

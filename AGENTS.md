@@ -36,3 +36,7 @@ should explain the supported profile and security invariants in docstrings.
 Version 2 dispatch is explicit; preserve unversioned Day 1 compatibility.
 Input JSON is limited to 2 MiB and malformed/over-deep inputs retain exit code 2.
 Keep live integrations out of offline profiles. Do not publish .planning or local receipts.
+
+## Day 3 recording invariants
+
+Preserve source-profile pins, exact call identity, strict argument JSON and complete stream termination. Unsupported fields must remain visible; synthetic fixture success never establishes live provider acceptance. Keep raw recordings alongside normalized calls.

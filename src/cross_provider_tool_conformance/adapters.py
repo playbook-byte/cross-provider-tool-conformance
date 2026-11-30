@@ -1,0 +1,293 @@
+"""Pinned, offline provider-recording subsets with explicit non-portable evidence."""
+
+import json
+
+from .schema import parse_calls, validate_json
+
+PROFILES = {
+    "openai-responses-2026-11-30-v1",
+    "anthropic-messages-2023-06-01-v1",
+    "gemini-v1beta-2026-11-30-v1",
+}
+
+
+def object_json(text):
+    """Decode argument fragments without allowing duplicate keys or nonfinite JSON."""
+
+    def pairs(rows):
+        result = {}
+        for key, value in rows:
+            if key in result:
+                raise ValueError("duplicate argument key")
+            result[key] = value
+        return result
+
+    def constant(_):
+        raise ValueError("nonfinite argument")
+
+    if not isinstance(text, str) or len(text) > 262144:
+        raise ValueError("argument text must be bounded")
+    value = json.loads(text, object_pairs_hook=pairs, parse_constant=constant)
+    validate_json(value)
+    if not isinstance(value, dict):
+        raise ValueError("tool arguments must decode to an object")
+    return value
+
+
+def fields(row, allowed, path, unsupported):
+    """Record unknown fields rather than silently treating them as portable."""
+    if not isinstance(row, dict):
+        raise ValueError("recorded object required")
+    unsupported.extend(
+        path + "/" + key.replace("~", "~0").replace("/", "~1")
+        for key in sorted(set(row) - set(allowed))
+    )
+
+
+def decode(profile, mode, recording):
+    """Return neutral calls, outcome and unsupported paths for a pinned subset."""
+    unsupported = []
+    calls = []
+    if mode == "error":
+        fields(recording, {"type", "error"}, "", unsupported)
+        error = recording.get("error")
+        fields(error, {"type", "code", "message", "status"}, "/error", unsupported)
+        if not isinstance(error.get("message"), str) or not error["message"]:
+            raise ValueError("recorded error message required")
+        marker = error.get("type") if profile.startswith("anthropic") else error.get("code")
+        if type(marker) not in (str, int) or marker == "":
+            raise ValueError("provider error identity required")
+        if profile.startswith("anthropic") and recording.get("type") != "error":
+            raise ValueError("Anthropic error envelope required")
+        return [], "provider_error", unsupported
+    if profile.startswith("openai"):
+        if mode == "success":
+            fields(recording, {"output", "status", "id", "object"}, "", unsupported)
+            if recording.get("status") != "completed":
+                raise ValueError("completed response required")
+            items = recording.get("output")
+        else:
+            items = openai_stream(recording, unsupported)
+        if not isinstance(items, list):
+            raise ValueError("output must be an array")
+        for i, row in enumerate(items):
+            fields(
+                row,
+                {"type", "id", "call_id", "name", "arguments", "status"},
+                f"/output/{i}",
+                unsupported,
+            )
+            if row.get("type") != "function_call":
+                raise ValueError("only function call output is supported")
+            calls.append(
+                {
+                    "id": row.get("call_id"),
+                    "name": row.get("name"),
+                    "arguments": object_json(row.get("arguments")),
+                }
+            )
+    elif profile.startswith("anthropic"):
+        if mode == "success":
+            fields(
+                recording,
+                {"id", "type", "role", "content", "stop_reason", "stop_sequence", "model", "usage"},
+                "",
+                unsupported,
+            )
+            if recording.get("stop_reason") != "tool_use":
+                raise ValueError("tool_use stop reason required")
+            items = recording.get("content")
+        else:
+            items = anthropic_stream(recording, unsupported)
+        if not isinstance(items, list):
+            raise ValueError("content must be an array")
+        for i, row in enumerate(items):
+            fields(row, {"type", "id", "name", "input"}, f"/content/{i}", unsupported)
+            if row.get("type") != "tool_use":
+                raise ValueError("only tool_use blocks supported")
+            calls.append(
+                {"id": row.get("id"), "name": row.get("name"), "arguments": row.get("input")}
+            )
+    else:
+        # Gemini functionCall arguments are complete objects in this subset;
+        # partialArgs and text/thought/signature parts are explicitly unsupported.
+        chunks = [recording] if mode == "success" else recording
+        if not isinstance(chunks, list) or not 1 <= len(chunks) <= 256:
+            raise ValueError("bounded Gemini chunks required")
+        terminal = False
+        for ci, chunk in enumerate(chunks):
+            if terminal:
+                raise ValueError("data after terminal chunk")
+            fields(chunk, {"candidates"}, f"/chunks/{ci}", unsupported)
+            candidates = chunk.get("candidates")
+            if not isinstance(candidates, list) or len(candidates) != 1:
+                raise ValueError("one candidate required")
+            candidate = candidates[0]
+            fields(
+                candidate,
+                {"index", "content", "finishReason"},
+                f"/chunks/{ci}/candidate",
+                unsupported,
+            )
+            if candidate.get("index", 0) != 0:
+                raise ValueError("only candidate zero supported")
+            content = candidate.get("content")
+            fields(content, {"role", "parts"}, f"/chunks/{ci}/content", unsupported)
+            if content.get("role") != "model" or not isinstance(content.get("parts"), list):
+                raise ValueError("model parts required")
+            for pi, part in enumerate(content["parts"]):
+                fields(part, {"functionCall"}, f"/chunks/{ci}/parts/{pi}", unsupported)
+                call = part.get("functionCall")
+                fields(
+                    call,
+                    {"name", "args", "id"},
+                    f"/chunks/{ci}/parts/{pi}/functionCall",
+                    unsupported,
+                )
+                calls.append(
+                    {
+                        "id": call.get("id", f"gemini_{len(calls)}"),
+                        "name": call.get("name"),
+                        "arguments": call.get("args"),
+                    }
+                )
+            if "finishReason" in candidate:
+                if candidate["finishReason"] != "STOP":
+                    raise ValueError("only STOP terminal supported")
+                terminal = True
+        if not terminal:
+            raise ValueError("incomplete Gemini recording")
+    normalized = parse_calls({"schema_version": 2, "calls": calls})
+    return (
+        [dict(id=c.id, name=c.name, arguments=c.arguments) for c in normalized],
+        "tool_calls",
+        unsupported,
+    )
+
+
+def bounded_events(recording):
+    """Bound parsed events; transport-level SSE framing is outside this profile."""
+    if not isinstance(recording, list) or not 1 <= len(recording) <= 512:
+        raise ValueError("bounded parsed stream required")
+    return recording
+
+
+def openai_stream(recording, unsupported):
+    """Assemble one call from ordered added/delta/done/completed events."""
+    item = None
+    text = ""
+    done = terminal = False
+    for i, event in enumerate(bounded_events(recording)):
+        if terminal:
+            raise ValueError("data after terminal event")
+        kind = event.get("type") if isinstance(event, dict) else None
+        allowed = {"type", "item", "item_id", "delta", "arguments"}
+        fields(event, allowed, f"/events/{i}", unsupported)
+        if kind == "response.output_item.added" and item is None:
+            item = event.get("item")
+            if (
+                not isinstance(item, dict)
+                or not isinstance(item.get("id"), str)
+                or item.get("arguments") != ""
+            ):
+                raise ValueError("empty initial function call required")
+        elif kind in {
+            "response.function_call_arguments.delta",
+            "response.function_call_arguments.done",
+        }:
+            if item is None or done or event.get("item_id") != item["id"]:
+                raise ValueError("orphan, duplicate or misidentified fragment")
+            if kind.endswith(".delta"):
+                if not isinstance(event.get("delta"), str):
+                    raise ValueError("string fragment required")
+                text += event["delta"]
+                if len(text) > 262144:
+                    raise ValueError("argument stream bound exceeded")
+            else:
+                if event.get("arguments") != text:
+                    raise ValueError("completed arguments disagree with deltas")
+                done = True
+        elif kind == "response.completed" and done:
+            terminal = True
+        else:
+            raise ValueError("unsupported or unordered OpenAI stream event")
+    if not terminal or item is None:
+        raise ValueError("incomplete OpenAI stream")
+    return [{**item, "arguments": text}]
+
+
+def anthropic_stream(recording, unsupported):
+    """Assemble one index-zero tool block through its mandatory close events."""
+    phase = "start"
+    item = None
+    text = ""
+    for i, event in enumerate(bounded_events(recording)):
+        fields(
+            event,
+            {"type", "index", "message", "content_block", "delta", "usage"},
+            f"/events/{i}",
+            unsupported,
+        )
+        kind = event.get("type")
+        if phase == "start" and kind == "message_start":
+            phase = "block"
+        elif phase == "block" and kind == "content_block_start" and event.get("index") == 0:
+            item = event.get("content_block")
+            if not isinstance(item, dict) or item.get("input") != {}:
+                raise ValueError("empty initial tool input required")
+            phase = "delta"
+        elif phase == "delta" and kind == "content_block_delta" and event.get("index") == 0:
+            delta = event.get("delta")
+            fields(delta, {"type", "partial_json"}, f"/events/{i}/delta", unsupported)
+            if delta.get("type") != "input_json_delta" or not isinstance(
+                delta.get("partial_json"), str
+            ):
+                raise ValueError("tool JSON fragment required")
+            text += delta["partial_json"]
+            if len(text) > 262144:
+                raise ValueError("argument stream bound exceeded")
+        elif phase == "delta" and kind == "content_block_stop" and event.get("index") == 0:
+            phase = "message_delta"
+        elif phase == "message_delta" and kind == "message_delta":
+            delta = event.get("delta")
+            fields(delta, {"stop_reason", "stop_sequence"}, f"/events/{i}/delta", unsupported)
+            if delta.get("stop_reason") != "tool_use":
+                raise ValueError("tool_use completion required")
+            phase = "stop"
+        elif phase == "stop" and kind == "message_stop":
+            phase = "complete"
+        else:
+            raise ValueError("unsupported or unordered Anthropic stream event")
+    if phase != "complete" or item is None:
+        raise ValueError("incomplete Anthropic stream")
+    return [{**item, "input": object_json(text)}]
+
+
+def evaluate_recording(payload):
+    """Validate a synthetic recorded response without executing tools or providers."""
+    if (
+        set(payload) != {"schema_version", "adapter_profile", "mode", "recording"}
+        or type(payload["schema_version"]) is not int
+        or payload["schema_version"] != 2
+        or payload["adapter_profile"] not in PROFILES
+        or payload["mode"] not in {"success", "error", "stream"}
+    ):
+        raise ValueError("unsupported recording envelope")
+    validate_json(payload["recording"])
+    calls, outcome, unsupported = decode(
+        payload["adapter_profile"], payload["mode"], payload["recording"]
+    )
+    return {
+        "profile": "recorded-provider-conformance-v1",
+        "adapter_profile": payload["adapter_profile"],
+        "mode": payload["mode"],
+        "passed": not unsupported,
+        "outcome": outcome,
+        "calls": calls,
+        "unsupported_fields": sorted(unsupported),
+        "live_provider_calls": 0,
+        "source_provenance": "original-synthetic-recording",
+        "divergences": ["missing Gemini call IDs are positional local IDs"]
+        if payload["adapter_profile"].startswith("gemini")
+        else [],
+    }
