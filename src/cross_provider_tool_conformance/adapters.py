@@ -70,7 +70,15 @@ def decode(profile, mode, recording):
             items = openai_stream(recording, unsupported)
         if not isinstance(items, list):
             raise ValueError("output must be an array")
+        seen_items = set()
         for i, row in enumerate(items):
+            if isinstance(row, dict):
+                if "status" in row and row["status"] != "completed":
+                    raise ValueError("completed function call status required")
+                if "id" in row:
+                    if not isinstance(row["id"], str) or not row["id"] or row["id"] in seen_items:
+                        raise ValueError("invalid or duplicate output item identity")
+                    seen_items.add(row["id"])
             fields(
                 row,
                 {"type", "id", "call_id", "name", "arguments", "status"},
@@ -210,6 +218,7 @@ def openai_stream(recording, unsupported):
             if (
                 not isinstance(item, dict)
                 or not isinstance(item.get("id"), str)
+                or not item["id"]
                 or item.get("arguments") != ""
                 or item.get("type") != "function_call"
                 or item.get("status") != "in_progress"
@@ -274,6 +283,15 @@ def anthropic_stream(recording, unsupported):
         if kind.startswith("content_block_") and type(event.get("index")) is not int:
             raise ValueError("integer block index required")
         if phase == "start" and kind == "message_start":
+            message = event.get("message")
+            fields(
+                message,
+                {"id", "type", "role", "model", "content", "stop_reason", "stop_sequence", "usage"},
+                f"/events/{i}/message",
+                unsupported,
+            )
+            if not isinstance(message.get("id"), str) or not message["id"]:
+                raise ValueError("message identity required")
             phase = "block"
         elif phase == "block" and kind == "content_block_start" and event.get("index") == 0:
             item = event.get("content_block")

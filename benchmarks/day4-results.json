@@ -1,0 +1,745 @@
+{
+  "by_category": {
+    "cancellation_no_completion": {
+      "cases": 3,
+      "matched": 3
+    },
+    "duplicate_call_identity": {
+      "cases": 3,
+      "matched": 3
+    },
+    "empty_stream_item_identity": {
+      "cases": 1,
+      "matched": 1
+    },
+    "incomplete_success_item": {
+      "cases": 1,
+      "matched": 1
+    },
+    "malformed_arguments": {
+      "cases": 9,
+      "matched": 9
+    },
+    "missing_message_identity": {
+      "cases": 1,
+      "matched": 1
+    },
+    "missing_or_typed_identity": {
+      "cases": 3,
+      "matched": 3
+    },
+    "nested_unsupported": {
+      "cases": 1,
+      "matched": 1
+    },
+    "partial_stream": {
+      "cases": 6,
+      "matched": 6
+    },
+    "post_terminal": {
+      "cases": 3,
+      "matched": 3
+    },
+    "stream_order_or_index": {
+      "cases": 3,
+      "matched": 3
+    },
+    "typed_normalization": {
+      "cases": 3,
+      "matched": 3
+    },
+    "unsupported_fields": {
+      "cases": 6,
+      "matched": 6
+    },
+    "valid_error": {
+      "cases": 3,
+      "matched": 3
+    },
+    "valid_stream": {
+      "cases": 3,
+      "matched": 3
+    },
+    "valid_success": {
+      "cases": 3,
+      "matched": 3
+    }
+  },
+  "cases": 52,
+  "corpus_sha256": "5f0a4a51b35a136cec24bff35999734786e1aa7d8bc0cfeab9ed409afc94ddc0",
+  "expected_status_counts": {
+    "fail": 7,
+    "invalid": 33,
+    "pass": 12
+  },
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "fixture_provenance": "original-labelled-synthetic",
+  "latency_ns": {
+    "max": 25384404,
+    "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
+    "min": 61343,
+    "p50": 133981,
+    "p95": 353733,
+    "samples": 52
+  },
+  "live_probe_status": "not-run; no selected credentials or paid-request budget",
+  "live_provider_requests": 0,
+  "matched_cases": 52,
+  "measurement_environment": {
+    "implementation": "CPython",
+    "platform": "linux",
+    "python": "3.10.12"
+  },
+  "mismatched_cases": 0,
+  "normalized_calls": 13,
+  "observed_status_counts": {
+    "fail": 7,
+    "invalid": 33,
+    "pass": 12
+  },
+  "passed": true,
+  "presence_only_baseline": {
+    "accepted": 52,
+    "cases": 52,
+    "correct_status": 12,
+    "limitation": "accepts any recording object without argument, termination or identity validation"
+  },
+  "profile": "day4-labelled-corpus-v1",
+  "results": [
+    {
+      "category": "valid_success",
+      "checks_passed": true,
+      "elapsed_ns": 25384404,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-001",
+      "input_sha256": "e8a5ee1112c21732861d1284c8feff5d8314eabfd9c549f1d511a72adefbd668",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "valid_error",
+      "checks_passed": true,
+      "elapsed_ns": 82367,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-002",
+      "input_sha256": "bc305b770d3ed81c056e9cd2d7f1d7296ef065066a407e5ea8dbf6eb3cc707e9",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "valid_stream",
+      "checks_passed": true,
+      "elapsed_ns": 389166,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-003",
+      "input_sha256": "c23f9a40acf924cbb2ef8828b7e24d5dbefd80fe4d9b3552c13657a7c5c61f4a",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "unsupported_fields",
+      "checks_passed": true,
+      "elapsed_ns": 174811,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "tool-004",
+      "input_sha256": "bb1c31be77fc5274de1097ac779051511ff4d8908fc141d411a8d78cb48e0fd3",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_fields",
+      "checks_passed": true,
+      "elapsed_ns": 82501,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "tool-005",
+      "input_sha256": "7de7af3107b02f660cbbbf77af90fa0ee879ae7543f5ec90db19620299d4731f",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "partial_stream",
+      "checks_passed": true,
+      "elapsed_ns": 263851,
+      "error_category": "stream_incomplete",
+      "expected_status": "invalid",
+      "id": "tool-006",
+      "input_sha256": "fe3b0cbf15b804094a13cf3b80d93d375caec09e28b458a0e647155d7d2ba043",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "partial_stream",
+      "checks_passed": true,
+      "elapsed_ns": 114999,
+      "error_category": "stream_incomplete",
+      "expected_status": "invalid",
+      "id": "tool-007",
+      "input_sha256": "3943faa4e2f051274aab2024ea13e1fc7025feb4473d193053e25bdcbde84552",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "post_terminal",
+      "checks_passed": true,
+      "elapsed_ns": 353733,
+      "error_category": "stream_order_identity",
+      "expected_status": "invalid",
+      "id": "tool-008",
+      "input_sha256": "35afc683df10dbb037d4c1eaf9d9799654016911870ff177ae483deb3135ab77",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "cancellation_no_completion",
+      "checks_passed": true,
+      "elapsed_ns": 285859,
+      "error_category": "stream_order_identity",
+      "expected_status": "invalid",
+      "id": "tool-009",
+      "input_sha256": "cd45863b30ddb6dce6e1cc78081c4f1d2cff92c37830ac3f3379549d311877e6",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "duplicate_call_identity",
+      "checks_passed": true,
+      "elapsed_ns": 188955,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-010",
+      "input_sha256": "ef2762a0db03735bc14d20e85fcec01ad86f983d54cc539f38342a056089c860",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_or_typed_identity",
+      "checks_passed": true,
+      "elapsed_ns": 141582,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-011",
+      "input_sha256": "0f9c63bca31fa949db052e6ef9cb26b90224966fe6fd7d498d28f04cb2246084",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 116251,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-012",
+      "input_sha256": "c30c2de9b82f9d86f63734babc0e6a7786c2052fc42b2e407e97b5a21c1ed619",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 121756,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-013",
+      "input_sha256": "e3e6963c1487dc6446693993a59b11c50753bac1543773db370b5e87a3073e45",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 132696,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-014",
+      "input_sha256": "75547767589b5bf42726724f213153d3071131054c772bca1bef68e1e1aff9fe",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "stream_order_or_index",
+      "checks_passed": true,
+      "elapsed_ns": 220652,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-015",
+      "input_sha256": "02935192295e2eb451c360b2cd94c55344b95f9ff7d645f1ccf3f7463f612bc2",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "valid_success",
+      "checks_passed": true,
+      "elapsed_ns": 133227,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-016",
+      "input_sha256": "b7715e7cb13cce2da6aef1d99001c6c81e7aadb35b6063cd5864334ed79e6f26",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "valid_error",
+      "checks_passed": true,
+      "elapsed_ns": 62946,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-017",
+      "input_sha256": "b232f43e4a3113d243a733c2b2fa9fc2c51680862bc57aa37c38a7e0547c7d7c",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "valid_stream",
+      "checks_passed": true,
+      "elapsed_ns": 323861,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-018",
+      "input_sha256": "2169b2220902930db5c976392ef47126a005101cb9c85f71f3d5342ed92a8f4f",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "unsupported_fields",
+      "checks_passed": true,
+      "elapsed_ns": 128235,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "tool-019",
+      "input_sha256": "b666e70dae9c7d76baeb9f607d347ebad56e70810617a5d95414ab3840052229",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_fields",
+      "checks_passed": true,
+      "elapsed_ns": 61343,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "tool-020",
+      "input_sha256": "fb3126f0e2cc0aca51fb9dc70f7f7f9ce1fc69e802630be7ff7b3cac9343005e",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "partial_stream",
+      "checks_passed": true,
+      "elapsed_ns": 191663,
+      "error_category": "stream_incomplete",
+      "expected_status": "invalid",
+      "id": "tool-021",
+      "input_sha256": "1c574bb018032d7318bd14ddd3d3c9092cd6388946e7ebe3733b889e79275076",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "partial_stream",
+      "checks_passed": true,
+      "elapsed_ns": 71285,
+      "error_category": "stream_incomplete",
+      "expected_status": "invalid",
+      "id": "tool-022",
+      "input_sha256": "7049a408b7f788e93b7833061d651bd18b4baa53451695a770bae842ee8d80ce",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "post_terminal",
+      "checks_passed": true,
+      "elapsed_ns": 222277,
+      "error_category": "stream_order_identity",
+      "expected_status": "invalid",
+      "id": "tool-023",
+      "input_sha256": "7876596d3dee688ee803832ae82c1faa98866ebe8e136641e301b8faca98b3aa",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "cancellation_no_completion",
+      "checks_passed": true,
+      "elapsed_ns": 197675,
+      "error_category": "stream_order_identity",
+      "expected_status": "invalid",
+      "id": "tool-024",
+      "input_sha256": "e6b8f50649ec4bddd4e96703a49751c812c043a82f3774caa85665ea81c0f5ec",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "duplicate_call_identity",
+      "checks_passed": true,
+      "elapsed_ns": 155397,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-025",
+      "input_sha256": "32b086aef1f6e2f4372899afaf9720c3c3cabaf811d68a0596c900152f8c84ab",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_or_typed_identity",
+      "checks_passed": true,
+      "elapsed_ns": 78780,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-026",
+      "input_sha256": "f02f2ab76c06c63902ba26edfc81494bc9444e981e81341175a65e4d76c2e64e",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 87945,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-027",
+      "input_sha256": "0a5ac64335f1dc82efa7371f16dfd12c4083f2ad6724421a50b2f5465b286ca0",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 87769,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-028",
+      "input_sha256": "edf210e5f1d762c36cb30338d26a1ddbf50e4c213cec1942d3fad9dc197da294",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 84291,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-029",
+      "input_sha256": "d67d37983350b79aae5206093e1a5fb71e3ac2af8f2a57344166b67190ce4339",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "stream_order_or_index",
+      "checks_passed": true,
+      "elapsed_ns": 145202,
+      "error_category": "stream_order_identity",
+      "expected_status": "invalid",
+      "id": "tool-030",
+      "input_sha256": "8e7ab8e7e28fadfa972377af6d08097f9d70dff3bdfe1b4c1b54220c62316d0e",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "valid_success",
+      "checks_passed": true,
+      "elapsed_ns": 167583,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-031",
+      "input_sha256": "4efbb09feedfb68028dc29db984acfde003d6c59487023f443048dd4152fef62",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "valid_error",
+      "checks_passed": true,
+      "elapsed_ns": 63339,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-032",
+      "input_sha256": "b424733ea15f042726fbe9b6e401d41967ea03f4779e57c2ac5af79e5b5434a8",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "valid_stream",
+      "checks_passed": true,
+      "elapsed_ns": 160291,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-033",
+      "input_sha256": "42add099eb8cabca3b27ce36caba7053d470286641b3ae316a6058d441389a33",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "unsupported_fields",
+      "checks_passed": true,
+      "elapsed_ns": 163467,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "tool-034",
+      "input_sha256": "b404fbf7c6c3363e30058fb8eb9876cc80c7b634777ad5dcb6c320bd561637b3",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_fields",
+      "checks_passed": true,
+      "elapsed_ns": 61599,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "tool-035",
+      "input_sha256": "a7a28e6d393500131439c29c5430328ef5be3e4505051b014a8132cfdb1d0805",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "partial_stream",
+      "checks_passed": true,
+      "elapsed_ns": 118649,
+      "error_category": "stream_incomplete",
+      "expected_status": "invalid",
+      "id": "tool-036",
+      "input_sha256": "17d494c071ea15230e6e692b6746223d3916a00a5d952f95b8c0ea161a52a395",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "partial_stream",
+      "checks_passed": true,
+      "elapsed_ns": 80499,
+      "error_category": "stream_incomplete",
+      "expected_status": "invalid",
+      "id": "tool-037",
+      "input_sha256": "5307f8f93a7d644261c59da48d6097119b508a8206000996ee5cb11e6dfabb0c",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "post_terminal",
+      "checks_passed": true,
+      "elapsed_ns": 144895,
+      "error_category": "stream_order_identity",
+      "expected_status": "invalid",
+      "id": "tool-038",
+      "input_sha256": "e07ad11e33425c6be8a68cc4c64daeeaabfff07550e4c18b17d0fc884a4902bf",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "cancellation_no_completion",
+      "checks_passed": true,
+      "elapsed_ns": 121910,
+      "error_category": "stream_order_identity",
+      "expected_status": "invalid",
+      "id": "tool-039",
+      "input_sha256": "008a7f0b846fa3a91602070dd9bd2325476ab51025ecf1126e12256b75d62e4d",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "duplicate_call_identity",
+      "checks_passed": true,
+      "elapsed_ns": 220654,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-040",
+      "input_sha256": "7322d93cedb12f876ab264aa538c9a51e3c48bdb0d0ade5a03a375ea2d88c8fc",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_or_typed_identity",
+      "checks_passed": true,
+      "elapsed_ns": 133981,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "tool-041",
+      "input_sha256": "00c635ddc1567822dedd56378e4e9b958af4dbd1266f1218f2688bddf44a3531",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 146835,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-042",
+      "input_sha256": "903f62ecd9a996e4f78aa3142f3c9c8ff49d281b2394793546b7d731bdb08215",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 131643,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-043",
+      "input_sha256": "61a5229529a568ab5373049d5d9f10e7a94fd336ffb986bd73a4a97e7e165da1",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_arguments",
+      "checks_passed": true,
+      "elapsed_ns": 142046,
+      "error_category": "argument_json",
+      "expected_status": "invalid",
+      "id": "tool-044",
+      "input_sha256": "5cdce169d7da7aee675e5ecfff6168c9281f0418d575229bd87db8ee09c7d15f",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "stream_order_or_index",
+      "checks_passed": true,
+      "elapsed_ns": 120447,
+      "error_category": "input_validation",
+      "expected_status": "invalid",
+      "id": "tool-045",
+      "input_sha256": "c5466fb41fd4e6bc23c33a3656b04a362c7464a75cb16c2ee58fdcd318e88656",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "typed_normalization",
+      "checks_passed": true,
+      "elapsed_ns": 192749,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-046",
+      "input_sha256": "85401a47bb5bc4f7ed0b29be0787fed3deedc21eea86e76a68d8fd8ba9c705fc",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "typed_normalization",
+      "checks_passed": true,
+      "elapsed_ns": 103914,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-047",
+      "input_sha256": "0864a10bd8953602e445b4bde9c29beb577b9ca4055e9b04fdf247caee808556",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "typed_normalization",
+      "checks_passed": true,
+      "elapsed_ns": 112813,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "tool-048",
+      "input_sha256": "f1ee4e85bd865126fe96ecf5cef1c81c664e0fbca16931943f29ffac912481dc",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "nested_unsupported",
+      "checks_passed": true,
+      "elapsed_ns": 335414,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "tool-049",
+      "input_sha256": "bd1fc83f8f331eaa517723cce4fcdb13e60648499778b3b673ff485c6c277f88",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_message_identity",
+      "checks_passed": true,
+      "elapsed_ns": 173832,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "tool-050",
+      "input_sha256": "b0ea0edffd323a9e267681d8954e2ac9ecf6538502a0e07b040fc2c349d250cc",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "incomplete_success_item",
+      "checks_passed": true,
+      "elapsed_ns": 101305,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "tool-051",
+      "input_sha256": "2d3277285acbd5cf0763566d5fe69de276de5693d2f3e45eaa30e6efdbcc8522",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "empty_stream_item_identity",
+      "checks_passed": true,
+      "elapsed_ns": 237325,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "tool-052",
+      "input_sha256": "f8ca74840a3b4b450fbeb9304174352000ba38cb1b8d397e6f8db34c17bf2e65",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    }
+  ],
+  "status_accuracy": 1.0,
+  "unsupported_field_reports": 7,
+  "validation_error_categories": {
+    "argument_json": 8,
+    "duplicate_identity": 8,
+    "input_validation": 1,
+    "schema_invalid": 3,
+    "stream_incomplete": 6,
+    "stream_order_identity": 7
+  }
+}
