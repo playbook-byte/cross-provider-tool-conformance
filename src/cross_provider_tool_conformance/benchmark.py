@@ -272,7 +272,7 @@ def evaluate_corpus(payload, evaluate_one, *, measure_latency=False):
         "by_category": by_category,
         "results": results,
         "corpus_sha256": fingerprint(payload),
-        "fixture_provenance": "original-labelled-synthetic",
+        "fixture_provenance": "caller-supplied-labelled-corpus",
         "live_provider_requests": 0,
     }
     add_metrics(result, observations)
@@ -295,8 +295,15 @@ def add_metrics(result, observations):
         row["error_category"] for row in result["results"] if row["error_category"] is not None
     )
     result["validation_error_categories"] = dict(sorted(statuses.items()))
+    # Earlier v2 reports expose a call count; recorded adapters expose a list.
     result["normalized_calls"] = sum(
-        len(report.get("calls", [])) for _, report in observations if report is not None
+        len(report["calls"])
+        if isinstance(report.get("calls"), list)
+        else report.get("calls", 0)
+        if type(report.get("calls")) is int
+        else 0
+        for _, report in observations
+        if report is not None
     )
     result["unsupported_field_reports"] = sum(
         bool(report.get("unsupported_fields")) for _, report in observations if report is not None

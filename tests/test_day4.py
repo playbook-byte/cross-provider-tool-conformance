@@ -60,3 +60,20 @@ class DayFourTests(unittest.TestCase):
         r = evaluate(self.p)
         self.assertNotIn("synthetic-λ", json.dumps(r))
         self.assertEqual(r["live_provider_requests"], 0)
+
+    def test_v2_call_count_reports_work_inside_day4_corpus(self):
+        self.p["cases"] = [
+            {
+                "id": "v2-control",
+                "category": "compatibility",
+                "expected_status": "pass",
+                "checks": {},
+                "input": {
+                    "schema_version": 2,
+                    "calls": [{"id": "c1", "name": "lookup", "arguments": {}}],
+                },
+            }
+        ]
+        r = evaluate(self.p)
+        self.assertTrue(r["passed"])
+        self.assertEqual(r["normalized_calls"], 1)

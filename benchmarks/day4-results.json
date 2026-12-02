@@ -74,13 +74,13 @@
   },
   "false_accepts": 0,
   "false_rejects": 0,
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "latency_ns": {
-    "max": 25384404,
+    "max": 25558991,
     "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
-    "min": 61343,
-    "p50": 133981,
-    "p95": 353733,
+    "min": 54417,
+    "p50": 137947,
+    "p95": 422873,
     "samples": 52
   },
   "live_probe_status": "not-run; no selected credentials or paid-request budget",
@@ -110,7 +110,7 @@
     {
       "category": "valid_success",
       "checks_passed": true,
-      "elapsed_ns": 25384404,
+      "elapsed_ns": 25558991,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-001",
@@ -122,7 +122,7 @@
     {
       "category": "valid_error",
       "checks_passed": true,
-      "elapsed_ns": 82367,
+      "elapsed_ns": 82836,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-002",
@@ -134,7 +134,7 @@
     {
       "category": "valid_stream",
       "checks_passed": true,
-      "elapsed_ns": 389166,
+      "elapsed_ns": 422873,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-003",
@@ -146,7 +146,7 @@
     {
       "category": "unsupported_fields",
       "checks_passed": true,
-      "elapsed_ns": 174811,
+      "elapsed_ns": 168896,
       "error_category": null,
       "expected_status": "fail",
       "id": "tool-004",
@@ -158,7 +158,7 @@
     {
       "category": "unsupported_fields",
       "checks_passed": true,
-      "elapsed_ns": 82501,
+      "elapsed_ns": 63192,
       "error_category": null,
       "expected_status": "fail",
       "id": "tool-005",
@@ -170,7 +170,7 @@
     {
       "category": "partial_stream",
       "checks_passed": true,
-      "elapsed_ns": 263851,
+      "elapsed_ns": 267710,
       "error_category": "stream_incomplete",
       "expected_status": "invalid",
       "id": "tool-006",
@@ -182,7 +182,7 @@
     {
       "category": "partial_stream",
       "checks_passed": true,
-      "elapsed_ns": 114999,
+      "elapsed_ns": 96725,
       "error_category": "stream_incomplete",
       "expected_status": "invalid",
       "id": "tool-007",
@@ -194,7 +194,7 @@
     {
       "category": "post_terminal",
       "checks_passed": true,
-      "elapsed_ns": 353733,
+      "elapsed_ns": 336425,
       "error_category": "stream_order_identity",
       "expected_status": "invalid",
       "id": "tool-008",
@@ -206,7 +206,7 @@
     {
       "category": "cancellation_no_completion",
       "checks_passed": true,
-      "elapsed_ns": 285859,
+      "elapsed_ns": 258680,
       "error_category": "stream_order_identity",
       "expected_status": "invalid",
       "id": "tool-009",
@@ -218,7 +218,7 @@
     {
       "category": "duplicate_call_identity",
       "checks_passed": true,
-      "elapsed_ns": 188955,
+      "elapsed_ns": 140031,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-010",
@@ -230,7 +230,7 @@
     {
       "category": "missing_or_typed_identity",
       "checks_passed": true,
-      "elapsed_ns": 141582,
+      "elapsed_ns": 121621,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-011",
@@ -242,7 +242,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 116251,
+      "elapsed_ns": 350473,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-012",
@@ -254,7 +254,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 121756,
+      "elapsed_ns": 108959,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-013",
@@ -266,7 +266,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 132696,
+      "elapsed_ns": 133317,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-014",
@@ -278,7 +278,7 @@
     {
       "category": "stream_order_or_index",
       "checks_passed": true,
-      "elapsed_ns": 220652,
+      "elapsed_ns": 216896,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-015",
@@ -290,7 +290,7 @@
     {
       "category": "valid_success",
       "checks_passed": true,
-      "elapsed_ns": 133227,
+      "elapsed_ns": 111001,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-016",
@@ -302,7 +302,7 @@
     {
       "category": "valid_error",
       "checks_passed": true,
-      "elapsed_ns": 62946,
+      "elapsed_ns": 54417,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-017",
@@ -314,7 +314,7 @@
     {
       "category": "valid_stream",
       "checks_passed": true,
-      "elapsed_ns": 323861,
+      "elapsed_ns": 275218,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-018",
@@ -326,7 +326,7 @@
     {
       "category": "unsupported_fields",
       "checks_passed": true,
-      "elapsed_ns": 128235,
+      "elapsed_ns": 115496,
       "error_category": null,
       "expected_status": "fail",
       "id": "tool-019",
@@ -338,7 +338,7 @@
     {
       "category": "unsupported_fields",
       "checks_passed": true,
-      "elapsed_ns": 61343,
+      "elapsed_ns": 59420,
       "error_category": null,
       "expected_status": "fail",
       "id": "tool-020",
@@ -350,7 +350,7 @@
     {
       "category": "partial_stream",
       "checks_passed": true,
-      "elapsed_ns": 191663,
+      "elapsed_ns": 185456,
       "error_category": "stream_incomplete",
       "expected_status": "invalid",
       "id": "tool-021",
@@ -362,7 +362,7 @@
     {
       "category": "partial_stream",
       "checks_passed": true,
-      "elapsed_ns": 71285,
+      "elapsed_ns": 68092,
       "error_category": "stream_incomplete",
       "expected_status": "invalid",
       "id": "tool-022",
@@ -374,7 +374,7 @@
     {
       "category": "post_terminal",
       "checks_passed": true,
-      "elapsed_ns": 222277,
+      "elapsed_ns": 207580,
       "error_category": "stream_order_identity",
       "expected_status": "invalid",
       "id": "tool-023",
@@ -386,7 +386,7 @@
     {
       "category": "cancellation_no_completion",
       "checks_passed": true,
-      "elapsed_ns": 197675,
+      "elapsed_ns": 202049,
       "error_category": "stream_order_identity",
       "expected_status": "invalid",
       "id": "tool-024",
@@ -398,7 +398,7 @@
     {
       "category": "duplicate_call_identity",
       "checks_passed": true,
-      "elapsed_ns": 155397,
+      "elapsed_ns": 150559,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-025",
@@ -410,7 +410,7 @@
     {
       "category": "missing_or_typed_identity",
       "checks_passed": true,
-      "elapsed_ns": 78780,
+      "elapsed_ns": 85090,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-026",
@@ -422,7 +422,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 87945,
+      "elapsed_ns": 98326,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-027",
@@ -434,7 +434,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 87769,
+      "elapsed_ns": 94488,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-028",
@@ -446,7 +446,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 84291,
+      "elapsed_ns": 103149,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-029",
@@ -458,7 +458,7 @@
     {
       "category": "stream_order_or_index",
       "checks_passed": true,
-      "elapsed_ns": 145202,
+      "elapsed_ns": 137947,
       "error_category": "stream_order_identity",
       "expected_status": "invalid",
       "id": "tool-030",
@@ -470,7 +470,7 @@
     {
       "category": "valid_success",
       "checks_passed": true,
-      "elapsed_ns": 167583,
+      "elapsed_ns": 168313,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-031",
@@ -482,7 +482,7 @@
     {
       "category": "valid_error",
       "checks_passed": true,
-      "elapsed_ns": 63339,
+      "elapsed_ns": 56190,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-032",
@@ -494,7 +494,7 @@
     {
       "category": "valid_stream",
       "checks_passed": true,
-      "elapsed_ns": 160291,
+      "elapsed_ns": 141422,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-033",
@@ -506,7 +506,7 @@
     {
       "category": "unsupported_fields",
       "checks_passed": true,
-      "elapsed_ns": 163467,
+      "elapsed_ns": 152540,
       "error_category": null,
       "expected_status": "fail",
       "id": "tool-034",
@@ -518,7 +518,7 @@
     {
       "category": "unsupported_fields",
       "checks_passed": true,
-      "elapsed_ns": 61599,
+      "elapsed_ns": 63051,
       "error_category": null,
       "expected_status": "fail",
       "id": "tool-035",
@@ -530,7 +530,7 @@
     {
       "category": "partial_stream",
       "checks_passed": true,
-      "elapsed_ns": 118649,
+      "elapsed_ns": 123751,
       "error_category": "stream_incomplete",
       "expected_status": "invalid",
       "id": "tool-036",
@@ -542,7 +542,7 @@
     {
       "category": "partial_stream",
       "checks_passed": true,
-      "elapsed_ns": 80499,
+      "elapsed_ns": 82607,
       "error_category": "stream_incomplete",
       "expected_status": "invalid",
       "id": "tool-037",
@@ -554,7 +554,7 @@
     {
       "category": "post_terminal",
       "checks_passed": true,
-      "elapsed_ns": 144895,
+      "elapsed_ns": 162043,
       "error_category": "stream_order_identity",
       "expected_status": "invalid",
       "id": "tool-038",
@@ -566,7 +566,7 @@
     {
       "category": "cancellation_no_completion",
       "checks_passed": true,
-      "elapsed_ns": 121910,
+      "elapsed_ns": 122166,
       "error_category": "stream_order_identity",
       "expected_status": "invalid",
       "id": "tool-039",
@@ -578,7 +578,7 @@
     {
       "category": "duplicate_call_identity",
       "checks_passed": true,
-      "elapsed_ns": 220654,
+      "elapsed_ns": 196705,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-040",
@@ -590,7 +590,7 @@
     {
       "category": "missing_or_typed_identity",
       "checks_passed": true,
-      "elapsed_ns": 133981,
+      "elapsed_ns": 125429,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "tool-041",
@@ -602,7 +602,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 146835,
+      "elapsed_ns": 137784,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-042",
@@ -614,7 +614,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 131643,
+      "elapsed_ns": 133781,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-043",
@@ -626,7 +626,7 @@
     {
       "category": "malformed_arguments",
       "checks_passed": true,
-      "elapsed_ns": 142046,
+      "elapsed_ns": 132240,
       "error_category": "argument_json",
       "expected_status": "invalid",
       "id": "tool-044",
@@ -638,7 +638,7 @@
     {
       "category": "stream_order_or_index",
       "checks_passed": true,
-      "elapsed_ns": 120447,
+      "elapsed_ns": 958997,
       "error_category": "input_validation",
       "expected_status": "invalid",
       "id": "tool-045",
@@ -650,7 +650,7 @@
     {
       "category": "typed_normalization",
       "checks_passed": true,
-      "elapsed_ns": 192749,
+      "elapsed_ns": 268671,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-046",
@@ -662,7 +662,7 @@
     {
       "category": "typed_normalization",
       "checks_passed": true,
-      "elapsed_ns": 103914,
+      "elapsed_ns": 199622,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-047",
@@ -674,7 +674,7 @@
     {
       "category": "typed_normalization",
       "checks_passed": true,
-      "elapsed_ns": 112813,
+      "elapsed_ns": 197901,
       "error_category": null,
       "expected_status": "pass",
       "id": "tool-048",
@@ -686,7 +686,7 @@
     {
       "category": "nested_unsupported",
       "checks_passed": true,
-      "elapsed_ns": 335414,
+      "elapsed_ns": 323238,
       "error_category": null,
       "expected_status": "fail",
       "id": "tool-049",
@@ -698,7 +698,7 @@
     {
       "category": "missing_message_identity",
       "checks_passed": true,
-      "elapsed_ns": 173832,
+      "elapsed_ns": 167376,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "tool-050",
@@ -710,7 +710,7 @@
     {
       "category": "incomplete_success_item",
       "checks_passed": true,
-      "elapsed_ns": 101305,
+      "elapsed_ns": 93543,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "tool-051",
@@ -722,7 +722,7 @@
     {
       "category": "empty_stream_item_identity",
       "checks_passed": true,
-      "elapsed_ns": 237325,
+      "elapsed_ns": 228530,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "tool-052",
