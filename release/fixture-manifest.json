@@ -1,0 +1,184 @@
+{
+  "corpus": {
+    "canonical_input_sha256": "5f0a4a51b35a136cec24bff35999734786e1aa7d8bc0cfeab9ed409afc94ddc0",
+    "cases": 52,
+    "matched_cases": 52,
+    "profile": "day4-labelled-corpus-v1",
+    "schema_version": 4,
+    "status_counts": {
+      "fail": 7,
+      "invalid": 33,
+      "pass": 12
+    }
+  },
+  "fixture_license": "Apache-2.0 for original fixture content; upstream code is not vendored",
+  "fixtures": [
+    {
+      "bytes": 15967,
+      "path": "examples/day2.expected.json",
+      "sha256": "82b24f8fd5db6f9471e04fa65f5fe0cd3a4a76c297abc702c4fe6985013d6d93"
+    },
+    {
+      "bytes": 35929,
+      "path": "examples/day2.json",
+      "sha256": "15127a7306fa40b870ef8565ef110d68e1ad5e442cd503fbad6d5da13f0e2ed5"
+    },
+    {
+      "bytes": 321,
+      "path": "examples/day3-anthropic-error.expected.json",
+      "sha256": "bfce24c18bbea77f2cdc955002fda846c25ba20c0aceb257e665216f998869dc"
+    },
+    {
+      "bytes": 235,
+      "path": "examples/day3-anthropic-error.json",
+      "sha256": "d2e027177ca99a9c1bb364f1275c4a8d690e8ff6c8bf02c05b65397bc523b6f7"
+    },
+    {
+      "bytes": 436,
+      "path": "examples/day3-anthropic-stream.expected.json",
+      "sha256": "d871157c3780852d220ddbd96fcf9ae7cd487a85fb7d25797e15259622e2f553"
+    },
+    {
+      "bytes": 807,
+      "path": "examples/day3-anthropic-stream.json",
+      "sha256": "f0d983dc519f3b90794a4356e09e236727df5a001d95af0d51d97ab75005c241"
+    },
+    {
+      "bytes": 437,
+      "path": "examples/day3-anthropic-success.expected.json",
+      "sha256": "c293f334691e524c48516f835c557aa144e198182cc5e7a9faf9e70a2c3290ab"
+    },
+    {
+      "bytes": 333,
+      "path": "examples/day3-anthropic-success.json",
+      "sha256": "12e03d7387085a98faa49672b865e659e064ca5f82d1add77c666d42147960f8"
+    },
+    {
+      "bytes": 374,
+      "path": "examples/day3-gemini-error.expected.json",
+      "sha256": "22fce0db82a4bce673008f5dae83b86184cae7e795137463f1c49f0982676376"
+    },
+    {
+      "bytes": 232,
+      "path": "examples/day3-gemini-error.json",
+      "sha256": "7b5fda02de34a6fc668dd2415627272cefc4d5536a93d18aa9e73ecb512c7e3b"
+    },
+    {
+      "bytes": 491,
+      "path": "examples/day3-gemini-stream.expected.json",
+      "sha256": "703484cdd3c7b999debf067fa12c3c3a534af5af99c91d3e9257340a53eb209a"
+    },
+    {
+      "bytes": 547,
+      "path": "examples/day3-gemini-stream.json",
+      "sha256": "d1abb035ef0d2b853b3ff94a8c011bebdf58cf18887469d194de443569207a0d"
+    },
+    {
+      "bytes": 492,
+      "path": "examples/day3-gemini-success.expected.json",
+      "sha256": "baeffd25414114944baa8d819b2bfd71e423d3b485b8f6163642607f1ad4ae55"
+    },
+    {
+      "bytes": 498,
+      "path": "examples/day3-gemini-success.json",
+      "sha256": "73c07a69a0d65e337523056ae46b4db75fd339b14dfdaedc583c37b331961006"
+    },
+    {
+      "bytes": 319,
+      "path": "examples/day3-openai-error.expected.json",
+      "sha256": "ec2480645f5b6fde333d6ecd3232ba1aa8ef936d67b32690c365d2b63ecec20a"
+    },
+    {
+      "bytes": 215,
+      "path": "examples/day3-openai-error.json",
+      "sha256": "3056eee06b17f99615948e1bd521690f780b22b7ff6ee2f0173ea9c682142397"
+    },
+    {
+      "bytes": 434,
+      "path": "examples/day3-openai-stream.expected.json",
+      "sha256": "3ee2ffc1a86cc80321eb6863d4e50fb71c6a82c76b175d37e8faf1ffec5cf77c"
+    },
+    {
+      "bytes": 1706,
+      "path": "examples/day3-openai-stream.json",
+      "sha256": "84c57ae4bd15a34e59f94b4031beab6d5e9dd3b0aac576b1be0e2b7773818ebc"
+    },
+    {
+      "bytes": 435,
+      "path": "examples/day3-openai-success.expected.json",
+      "sha256": "e8dc0dd7f7f571fdf5e82be95e62ef4b68cb7c920801f258e7d104ce415146f3"
+    },
+    {
+      "bytes": 349,
+      "path": "examples/day3-openai-success.json",
+      "sha256": "3068d1a0ebebd60d29417e805af42777729d3f6c965e30e5efd163ec87999c1f"
+    },
+    {
+      "bytes": 20670,
+      "path": "examples/day4.expected.json",
+      "sha256": "46df1bb8de6746b928a474fb1b00adb0fed07fdfb9a97152d3d4f1da6a0ff432"
+    },
+    {
+      "bytes": 50861,
+      "path": "examples/day4.json",
+      "sha256": "5e17d467c4997a6920c18ae88a1db758f0c65d819e3f734a095b5204bebbc74a"
+    },
+    {
+      "bytes": 469,
+      "path": "examples/day5-negative.expected.json",
+      "sha256": "ee60ae21dd11138418e4751b2e54cb33ba8958c1324d28e37ed1d6e71957cdaf"
+    },
+    {
+      "bytes": 1767,
+      "path": "examples/day5-negative.json",
+      "sha256": "33f44a0a2077141566cb2177cd6c4e11cd19432af4a495cc9491eb54c8e01135"
+    },
+    {
+      "bytes": 434,
+      "path": "examples/day5-recovery.expected.json",
+      "sha256": "3ee2ffc1a86cc80321eb6863d4e50fb71c6a82c76b175d37e8faf1ffec5cf77c"
+    },
+    {
+      "bytes": 1706,
+      "path": "examples/day5-recovery.json",
+      "sha256": "84c57ae4bd15a34e59f94b4031beab6d5e9dd3b0aac576b1be0e2b7773818ebc"
+    },
+    {
+      "bytes": 434,
+      "path": "examples/day5.expected.json",
+      "sha256": "3ee2ffc1a86cc80321eb6863d4e50fb71c6a82c76b175d37e8faf1ffec5cf77c"
+    },
+    {
+      "bytes": 1706,
+      "path": "examples/day5.json",
+      "sha256": "84c57ae4bd15a34e59f94b4031beab6d5e9dd3b0aac576b1be0e2b7773818ebc"
+    },
+    {
+      "bytes": 309,
+      "path": "examples/expected.json",
+      "sha256": "672fff0653371595ce098ee711dd5bacf09e96e7e71c113c42f5e8049866fdb2"
+    },
+    {
+      "bytes": 94,
+      "path": "examples/negative.json",
+      "sha256": "9f5e74fe597f52a6a9c369305a428757709636954c2563e2a4234e7711b5a551"
+    },
+    {
+      "bytes": 116,
+      "path": "examples/sample.json",
+      "sha256": "474fae226acf14c5bff0b5e442c25ddcc8ab5ffcae39aa2759eb1e5707c0291c"
+    },
+    {
+      "bytes": 22451,
+      "path": "benchmarks/day4-results.json",
+      "sha256": "d55c2f281d114db93c22d08122dba8b7ed584dbde28d30cd294fff94ef304032"
+    }
+  ],
+  "live_provider_probes": {
+    "reason": "no selected access or paid-request budget",
+    "status": "not-run"
+  },
+  "manifest_version": 1,
+  "release_version": "0.5.0rc1",
+  "source_provenance": "shipped examples are authored synthetic fixtures or locally captured synthetic SDK exports"
+}

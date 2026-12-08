@@ -1,0 +1,12 @@
+{
+  "status": "not-run",
+  "observed_provider_calls": 0,
+  "reason": "no selected credentials or explicit paid-request budget",
+  "compatibility_unknowns": [
+    "current model acceptance",
+    "provider-side validation",
+    "rate limits and retry behavior",
+    "model tool-selection quality"
+  ],
+  "recorded_fixtures_are_not_live_receipts": true
+}

@@ -1,0 +1,67 @@
+{
+  "release_version": "0.5.0rc1",
+  "package": "cross_provider_tool_conformance",
+  "console_script": "cross-provider-tool-conformance",
+  "python": {
+    "minimum": "3.10",
+    "ci": [
+      "3.10",
+      "3.12"
+    ]
+  },
+  "profiles": [
+    {
+      "provider": "OpenAI",
+      "selector": "openai-responses-2026-11-30-v1",
+      "pin_kind": "local recorded subset date",
+      "modes": [
+        "success",
+        "error",
+        "stream"
+      ],
+      "unsupported": [
+        "full SSE framing",
+        "parallel interleaved streams",
+        "live acceptance"
+      ]
+    },
+    {
+      "provider": "Anthropic",
+      "selector": "anthropic-messages-2023-06-01-v1",
+      "pin_kind": "Messages API header and local v1 subset",
+      "modes": [
+        "success",
+        "error",
+        "stream"
+      ],
+      "unsupported": [
+        "thinking/text blocks",
+        "nonzero block indices",
+        "live acceptance"
+      ]
+    },
+    {
+      "provider": "Gemini",
+      "selector": "gemini-v1beta-2026-11-30-v1",
+      "pin_kind": "generateContent v1beta local recorded subset date",
+      "modes": [
+        "success",
+        "error",
+        "stream"
+      ],
+      "unsupported": [
+        "partialArgs",
+        "thought/signature blocks",
+        "live acceptance"
+      ],
+      "divergence": "missing provider call IDs become positional local IDs, unsuitable as provider idempotency keys"
+    }
+  ],
+  "limits": "These are authored recorded subsets, not full provider schemas or live API acceptance. A parsed error report can pass conformance with outcome=provider_error; it does not mean an API operation succeeded. No live probe ran, and no credentials or paid-request budget were selected.",
+  "network_runtime": "none for default offline workflows",
+  "optional_live_probe": {
+    "status": "not-run",
+    "required": "selected credentials and an explicit budget"
+  },
+  "signature_verification": "not-applicable"
+}
