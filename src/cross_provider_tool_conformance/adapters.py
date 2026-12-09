@@ -180,6 +180,55 @@ def bounded_events(recording):
     return recording
 
 
+OPENAI_EVENT_FIELDS = {
+    "response.output_item.added": {"type", "item", "output_index", "sequence_number"},
+    "response.function_call_arguments.delta": {
+        "type",
+        "item_id",
+        "delta",
+        "output_index",
+        "sequence_number",
+    },
+    "response.function_call_arguments.done": {
+        "type",
+        "item_id",
+        "arguments",
+        "output_index",
+        "sequence_number",
+    },
+    "response.output_item.done": {"type", "item", "output_index", "sequence_number"},
+    "response.completed": {"type", "response", "sequence_number"},
+}
+ANTHROPIC_EVENT_FIELDS = {
+    "message_start": {"type", "message"},
+    "content_block_start": {"type", "index", "content_block"},
+    "content_block_delta": {"type", "index", "delta"},
+    "content_block_stop": {"type", "index"},
+    "message_delta": {"type", "delta", "usage"},
+    "message_stop": {"type"},
+}
+
+
+def event_fields(event, profiles, path, unsupported):
+    """Reject misplaced known fields; retain unknown extensions as non-portable.
+
+    This validates our pinned single-call recording subset, not every event
+    accepted by the provider. Message-delta usage is optional in that subset.
+    """
+    if not isinstance(event, dict) or not isinstance(event.get("type"), str):
+        raise ValueError("stream event object and type required")
+    allowed = profiles.get(event["type"])
+    if allowed is None:
+        raise ValueError("unsupported stream event type")
+    known = set().union(*profiles.values())
+    if (set(event) & known) - allowed:
+        raise ValueError("known field belongs to a different stream event")
+    required = allowed - ({"usage"} if event["type"] == "message_delta" else set())
+    if not required <= set(event):
+        raise ValueError("missing event-specific field")
+    fields(event, allowed, path, unsupported)
+
+
 def openai_stream(recording, unsupported):
     """Assemble one call and verify item/response snapshots against all deltas."""
     item = completed = None
@@ -190,21 +239,7 @@ def openai_stream(recording, unsupported):
         if terminal:
             raise ValueError("data after terminal event")
         kind = event.get("type") if isinstance(event, dict) else None
-        fields(
-            event,
-            {
-                "type",
-                "item",
-                "item_id",
-                "delta",
-                "arguments",
-                "output_index",
-                "sequence_number",
-                "response",
-            },
-            f"/events/{i}",
-            unsupported,
-        )
+        event_fields(event, OPENAI_EVENT_FIELDS, f"/events/{i}", unsupported)
         sequence = event.get("sequence_number")
         if type(sequence) is not int or sequence <= previous:
             raise ValueError("strictly increasing stream sequence required")
@@ -271,12 +306,7 @@ def anthropic_stream(recording, unsupported):
     item = None
     text = ""
     for i, event in enumerate(bounded_events(recording)):
-        fields(
-            event,
-            {"type", "index", "message", "content_block", "delta", "usage"},
-            f"/events/{i}",
-            unsupported,
-        )
+        event_fields(event, ANTHROPIC_EVENT_FIELDS, f"/events/{i}", unsupported)
         kind = event.get("type")
         if not isinstance(kind, str):
             raise ValueError("stream event type required")

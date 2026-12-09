@@ -1,5 +1,5 @@
 {
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "package": "cross_provider_tool_conformance",
   "console_script": "cross-provider-tool-conformance",
   "python": {
@@ -63,5 +63,11 @@
     "status": "not-run",
     "required": "selected credentials and an explicit budget"
   },
-  "signature_verification": "not-applicable"
+  "signature_verification": "not-applicable",
+  "day6_maintenance": {
+    "selector": "event-specific-stream-validation",
+    "scope": "Event-specific streaming envelope validation",
+    "contract": "docs/day6-maintenance.md",
+    "live_acceptance": "not-run"
+  }
 }

@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "adapter_profile": "openai-responses-2026-11-30-v1",
+  "mode": "stream",
+  "recording": [
+    {
+      "type": "response.output_item.added",
+      "item": {
+        "type": "function_call",
+        "id": "item_1",
+        "call_id": "call_1",
+        "name": "lookup",
+        "arguments": "",
+        "status": "in_progress"
+      },
+      "sequence_number": 0,
+      "output_index": 0,
+      "vendor_extension": "synthetic"
+    },
+    {
+      "type": "response.function_call_arguments.delta",
+      "item_id": "item_1",
+      "delta": "{\"city\":",
+      "sequence_number": 1,
+      "output_index": 0
+    },
+    {
+      "type": "response.function_call_arguments.delta",
+      "item_id": "item_1",
+      "delta": "\"synthetic\"}",
+      "sequence_number": 2,
+      "output_index": 0
+    },
+    {
+      "type": "response.function_call_arguments.done",
+      "item_id": "item_1",
+      "arguments": "{\"city\":\"synthetic\"}",
+      "sequence_number": 3,
+      "output_index": 0
+    },
+    {
+      "type": "response.output_item.done",
+      "item": {
+        "type": "function_call",
+        "id": "item_1",
+        "call_id": "call_1",
+        "name": "lookup",
+        "arguments": "{\"city\":\"synthetic\"}",
+        "status": "completed"
+      },
+      "sequence_number": 4,
+      "output_index": 0
+    },
+    {
+      "type": "response.completed",
+      "response": {
+        "status": "completed",
+        "output": [
+          {
+            "type": "function_call",
+            "id": "item_1",
+            "call_id": "call_1",
+            "name": "lookup",
+            "arguments": "{\"city\":\"synthetic\"}",
+            "status": "completed"
+          }
+        ]
+      },
+      "sequence_number": 5
+    }
+  ]
+}
